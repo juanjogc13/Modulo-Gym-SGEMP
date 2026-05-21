@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gym_clase_tree" model="ir.ui.view">
+        <field name="name">gym.clase.tree</field>
+        <field name="model">gym.clase</field>
+        <field name="arch" type="xml">
+            <tree string="Clases">
+                <field name="name"/>
+                <field name="entrenador_id"/>
+                <field name="fecha_hora"/>
+                <field name="sala"/>
+                <field name="plazas_libres"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_gym_clase_kanban" model="ir.ui.view">
+        <field name="name">gym.clase.kanban</field>
+        <field name="model">gym.clase</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="sala">
+                <field name="name"/>
+                <field name="entrenador_id"/>
+                <field name="plazas_libres"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click" style="border-left: 5px solid #7c7bad;">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title" style="font-size:15px;"><field name="name"/></strong>
+                                <div>Instructor: <field name="entrenador_id"/></div>
+                                <div class="text-muted">Quedan: <strong><field name="plazas_libres"/> plazas</strong></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_gym_clase_form" model="ir.ui.view">
+        <field name="name">gym.clase.form</field>
+        <field name="model">gym.clase</field>
+        <field name="arch" type="xml">
+            <form string="Detalle de Clase Dirigida">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="entrenador_id"/>
+                        <field name="fecha_hora"/>
+                        <field name="sala"/>
+                        <field name="capacidad_max"/>
+                        <field name="plazas_libres"/>
+                    </group>
+                    <notebook>
+                        <page string="Asistentes Apuntados">
+                            <field name="reserva_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gym_clase" model="ir.actions.act_window">
+        <field name="name">Clases Planificadas</field>
+        <field name="res_model">gym.clase</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <menuitem id="menu_gym_clase" name="Clases Dirigidas" parent="menu_gym_actividades" action="action_gym_clase" sequence="10"/>
+</odoo>

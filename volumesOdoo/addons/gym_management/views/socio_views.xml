@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gym_socio_tree" model="ir.ui.view">
+        <field name="name">gym.socio.tree</field>
+        <field name="model">gym.socio</field>
+        <field name="arch" type="xml">
+            <tree string="Socios">
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="phone"/>
+                <field name="tipo_cuota" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_gym_socio_form" model="ir.ui.view">
+        <field name="name">gym.socio.form</field>
+        <field name="model">gym.socio</field>
+        <field name="arch" type="xml">
+            <form string="Ficha del Socio">
+                <sheet>
+                    <group>
+                        <group string="Datos Personales">
+                            <field name="name"/>
+                            <field name="dni"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="Suscripción">
+                            <field name="fecha_alta"/>
+                            <field name="tipo_cuota"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Historial de Reservas">
+                            <field name="reserva_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gym_socio" model="ir.actions.act_window">
+        <field name="name">Socios</field>
+        <field name="res_model">gym.socio</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_gym_socio" name="Socios" parent="menu_gym_socios_config" action="action_gym_socio" sequence="10"/>
+</odoo>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_gym_root" name="Gimnasio DAM Fit" web_icon="gym_management,static/description/icon.png" sequence="10"/>
+    
+    <menuitem id="menu_gym_socios_config" name="Administración" parent="menu_gym_root" sequence="10"/>
+    <menuitem id="menu_gym_actividades" name="Planificación" parent="menu_gym_root" sequence="20"/>
+</odoo>

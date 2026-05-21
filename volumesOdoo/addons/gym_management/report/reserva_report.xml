@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_gym_reserva" model="ir.actions.report">
+        <field name="name">Comprobante de Reserva</field>
+        <field name="model">gym.reserva</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gym_management.report_reserva_document</field>
+        <field name="report_file">gym_management.report_reserva_document</field>
+        <field name="binding_model_id" ref="model_gym_reserva"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_reserva_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Helvetica', 'Arial', sans-serif;">
+                        <div class="text-center" style="border: 2px solid #7c7bad; padding: 20px; border-radius: 10px; background-color: #f8f9fa;">
+                            <h2 style="color: #7c7bad;">GIMNASIO DAM FIT</h2>
+                            <p>Comprobante Oficial de Reserva</p>
+                        </div>
+                        <br/><br/>
+                        <h3>Confirmación de Reserva: <span t-field="o.name"/></h3>
+                        <hr style="border-top: 1px solid #7c7bad;"/>
+                        
+                        <div class="row" style="font-size: 16px; line-height: 2;">
+                            <div class="col-6">
+                                <strong>Socio:</strong> <span t-field="o.socio_id.name"/><br/>
+                                <strong>DNI:</strong> <span t-field="o.socio_id.dni"/><br/>
+                                <strong>Tipo de socio:</strong> <span t-field="o.socio_id.tipo_cuota"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Actividad:</strong> <span t-field="o.clase_id.name"/><br/>
+                                <strong>Fecha y Hora:</strong> <span t-field="o.fecha_clase"/><br/>
+                                <strong>Ubicación:</strong> <span t-field="o.clase_id.sala"/><br/>
+                                <strong>Instructor:</strong> <span t-field="o.entrenador_id.name"/>
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="alert alert-info text-center">
+                            Por favor, llegue 5 minutos antes del inicio de la clase dirigida. Si no puede asistir, cancele con antelación.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

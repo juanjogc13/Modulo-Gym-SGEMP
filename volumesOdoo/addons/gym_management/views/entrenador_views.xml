@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gym_entrenador_tree" model="ir.ui.view">
+        <field name="name">gym.entrenador.tree</field>
+        <field name="model">gym.entrenador</field>
+        <field name="arch" type="xml">
+            <tree string="Entrenadores">
+                <field name="name"/>
+                <field name="especialidad" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_gym_entrenador" model="ir.actions.act_window">
+        <field name="name">Monitores</field>
+        <field name="res_model">gym.entrenador</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_gym_entrenador" name="Monitores" parent="menu_gym_socios_config" action="action_gym_entrenador" sequence="20"/>
+</odoo>
